@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>LearnLite – Community</title>
+  <link rel="manifest" href="/public/manifest.json">
+  <link rel="stylesheet" href="/src/css/styles.css">
+  <script defer src="/src/js/sw-register.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <span class="logo-dot"></span>
+      <h1>LearnLite</h1>
+      <span class="tag">CORE_401</span>
+    </div>
+    <nav class="top-nav">
+      <a href="/src/index.html" class="nav-link">Lessons</a>
+      <a href="/src/dashboard.html" class="nav-link">Dashboard</a>
+      <a href="/src/community.html" class="nav-link active">Community</a>
+      <div id="status" class="status">Network: <span id="net" class="online">Online</span></div>
+    </nav>
+  </header>
+  <main>
+    <section>
+      <h2 class="section-title">Recent Questions</h2>
+      <div class="cards">
+        <div class="card">
+          <strong>How do I add fractions with different denominators?</strong>
+          <div class="mt-1">Asked by: Priya</div>
+          <div class="mt-1">Top Answer: Find a common denominator, convert each fraction, then add numerators.</div>
+        </div>
+        <div class="card">
+          <strong>Best tricks to remember multiplication tables?</strong>
+          <div class="mt-1">Asked by: Arjun</div>
+          <div class="mt-1">Top Answer: Use skip counting and patterns (5s, 9s) + daily 5-minute practice.</div>
+        </div>
+        <div class="card">
+          <strong>What are like and unlike fractions?</strong>
+          <div class="mt-1">Asked by: Sana</div>
+          <div class="mt-1">Top Answer: Like fractions have the same denominator; unlike have different denominators.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <small>CORE_401 – Offline Learning App</small>
+  </footer>
+  <script>
+    (function(){
+      const net = document.getElementById('net');
+      function u(){ net.textContent = navigator.onLine? 'Online':'Offline'; net.className = navigator.onLine? 'online':'offline'; }
+      window.addEventListener('online',u); window.addEventListener('offline',u); u();
+    })();
+  </script>
+</body>
+</html>

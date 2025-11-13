@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>LearnLite - Offline Demo</title>
+  <link rel="manifest" href="/public/manifest.json">
+  <link rel="stylesheet" href="/src/css/styles.css">
+  <script defer src="/src/js/sw-register.js"></script>
+  <script defer src="/src/js/idb.js"></script>
+  <script defer src="/src/js/offline-sync.js"></script>
+  <script defer src="/src/js/app.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <span class="logo-dot"></span>
+      <h1>LearnLite</h1>
+      <span class="tag">CORE_401</span>
+    </div>
+    <nav class="top-nav">
+      <a href="/src/index.html" class="nav-link active">Lessons</a>
+      <a href="/src/dashboard.html" class="nav-link">Dashboard</a>
+      <a href="/src/community.html" class="nav-link">Community</a>
+      <button id="install-app" class="ghost" style="display:none">Install App</button>
+      <button id="simulate-offline" class="ghost">Simulate Offline</button>
+      <div id="status" class="status">Network: <span id="net" class="online">Online</span></div>
+    </nav>
+  </header>
+  <div id="offline-banner" class="banner-offline" style="display:none">You are offline. Changes will sync automatically when back online.</div>
+  <main>
+    <section id="lessons" class="fade-in">
+      <div class="cards">
+        <div id="ai-reco" class="card highlight">
+          <h2>AI Recommendation</h2>
+          <p id="ai-reco-text">Finding the best next lesson for you...</p>
+          <button id="ai-reco-open" class="primary small" style="display:none">Open Recommended Lesson</button>
+        </div>
+      </div>
+      <h2 class="section-title">All Lessons</h2>
+      <div id="lesson-list" class="card-grid">
+        <div class="card skeleton"></div>
+        <div class="card skeleton"></div>
+        <div class="card skeleton"></div>
+      </div>
+    </section>
+    <section id="lesson-reader" style="display:none;" class="fade-in">
+      <div class="toolbar">
+        <button id="back" class="ghost">← Back to Lessons</button>
+      </div>
+      <div class="card">
+        <h2 id="lesson-title"></h2>
+        <div id="lesson-content" class="lesson-body"></div>
+        <div class="actions">
+          <button id="start-quiz" class="primary">Start Quiz</button>
+        </div>
+      </div>
+    </section>
+    <section id="quiz" style="display:none;" class="fade-in">
+      <div class="card">
+        <h2>Quiz</h2>
+        <div id="quiz-area" class="mt-2"></div>
+        <div class="actions mt-2">
+          <button id="submit-quiz" class="primary">Submit (offline queue)</button>
+        </div>
+        <div class="hint mt-1">Submissions are saved offline and synced automatically when online.</div>
+      </div>
+    </section>
+    <section id="outbox" class="mt-3">
+      <h3>Outbox</h3>
+      <ul id="outbox-list" class="outbox-list"></ul>
+    </section>
+  </main>
+  <footer>
+    <small>CORE_401 – Offline Learning App</small>
+  </footer>
+  <div id="toast" class="toast" style="display:none"></div>
+</body>
+</html>

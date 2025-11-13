@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>LearnLite – Dashboard</title>
+  <link rel="manifest" href="/public/manifest.json">
+  <link rel="stylesheet" href="/src/css/styles.css">
+  <script defer src="/src/js/sw-register.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <span class="logo-dot"></span>
+      <h1>LearnLite</h1>
+      <span class="tag">CORE_401</span>
+    </div>
+    <nav class="top-nav">
+      <a href="/src/index.html" class="nav-link">Lessons</a>
+      <a href="/src/dashboard.html" class="nav-link active">Dashboard</a>
+      <a href="/src/community.html" class="nav-link">Community</a>
+      <div id="status" class="status">Network: <span id="net" class="online">Online</span></div>
+    </nav>
+  </header>
+  <main>
+    <section class="card">
+      <h2>Class Performance</h2>
+      <canvas id="progressChart" height="180"></canvas>
+      <div class="mt-1">Weak topics: <strong id="weak-topics">Fractions</strong></div>
+      <div class="mt-1">Last synced: <span id="last-synced">Never</span></div>
+    </section>
+  </main>
+  <footer>
+    <small>CORE_401 – Offline Learning App</small>
+  </footer>
+  <script>
+    (function(){
+      const net = document.getElementById('net');
+      function u(){ net.textContent = navigator.onLine? 'Online':'Offline'; net.className = navigator.onLine? 'online':'offline'; }
+      window.addEventListener('online',u); window.addEventListener('offline',u); u();
+      try {
+        const last = localStorage.getItem('lastSyncedAt');
+        document.getElementById('last-synced').textContent = last ? new Date(last).toLocaleString() : 'Never';
+      } catch(_){}
+      // Try to load Chart.js, fallback to simple bars
+      const data = { labels:['Numbers','Fractions'], values:[80,55] };
+      const script = document.createElement('script');
+      script.src = 'https://cdn.jsdelivr.net/npm/chart.js';
+      script.onload = () => {
+        const ctx = document.getElementById('progressChart');
+        new Chart(ctx, { type:'bar', data:{ labels:data.labels, datasets:[{ label:'Avg Score', data:data.values, backgroundColor:['#60a5fa','#fca5a5'] }]}, options:{ scales:{ y:{ suggestedMin:0, suggestedMax:100 }}} });
+      };
+      script.onerror = () => {
+        // very small fallback renderer
+        const canvas = document.getElementById('progressChart');
+        const c = canvas.getContext('2d');
+        const w = canvas.width = canvas.clientWidth; const h = canvas.height = 180;
+        const max = 100; const bw = 80; const gap = 40; const base = h - 20;
+        c.clearRect(0,0,w,h); c.fillStyle = '#94a3b8'; c.fillText('Fallback chart', 10, 14);
+        data.values.forEach((v,i)=>{
+          const x = 40 + i*(bw+gap); const bh = (v/max)*(h-40);
+          c.fillStyle = i? '#fca5a5' : '#60a5fa';
+          c.fillRect(x, base-bh, bw, bh);
+          c.fillStyle = '#0f172a'; c.fillText(data.labels[i], x, base+14);
+        });
+      };
+      document.body.appendChild(script);
+      window.addEventListener('outbox-synced', ()=>{
+        try { const last = localStorage.getItem('lastSyncedAt'); document.getElementById('last-synced').textContent = last ? new Date(last).toLocaleString() : 'Never'; } catch(_){}
+      });
+    })();
+  </script>
+</body>
+</html>

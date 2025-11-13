@@ -1,0 +1,14 @@
+[
+  {
+    "id": "l1",
+    "title": "Numbers & Arithmetic",
+    "language": "Hindi/English",
+    "content": "Basic numbers, addition, subtraction."
+  },
+  {
+    "id": "l2",
+    "title": "Fractions",
+    "language": "Hindi/English",
+    "content": "Introduction to fractions and exercises."
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "name": "LearnLite – Offline Learning",
+  "short_name": "LearnLite",
+  "start_url": "/src/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0b5cff",
+  "theme_color": "#0b5cff",
+  "icons": [
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABl8GXNAAAACXBIWXMAAAsSAAALEgHS3X78AAABlElEQVR4nO3RsQmDMBBF0e7/0y4Pp6VwqJtqgqIYw5UuPqgG0J4mQpQ0w8lX7aKxw1m8c1vGQAAAAAAAAAAAAAAAAAAAPBq4m1c3p6k7S8G9m3j7+f6D8m6e5m7i9mX1y3xgYc9gqCwzqN0m2j9C2A2q5Zs2Yt9Kk7w4qU5b0u6K0x3m8xgVb8o3J8uI3gF3kqkS6gG2b5K5R3m1eOq8Wm7g1a6vS5z3r9c6J8wq3m0b2F7mQm3uG9mUT8wzZp4Yv5lS9w0b6Y4cP5kS+wQb6YwcP5kT8wQb6Y4cP5kS+wQb6YwcP5kT8wQb6Y4cP5kS+wQb6YwcP5kT8wQb6Y4cP5kS+wQb6YwcP5kT8wQZVYqv3q8t7o3x5tq2sY9a3n8q9fX5v2d6v7r7V7i8f7xq7H7wM8c7m+f9I2C2k1o5+tYb2m3g3q4Yb2m3g3q4Yb2m3g3q4Yb2m3g3q4Yb2m3g3q4Yb2m3g3q4Yb2m3g3q4Yb2m3g3q4f8Qe2x0Zt7s1wAAAAAASUVORK5CYII=",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAYAAABccqhmAAAACXBIWXMAAAsSAAALEgHS3X78AAABzElEQVR4nO3RMQEAIAzAsI/5r3aZg4qg6w0Q7yQAAAAAAAAAAAAAAAAAAgG8b2b7vQq8mG2z2xwE3a2l6v3f8f8d3+3P7j7uY0AAAAAAAAAAAAAAAAAAAAAABfF1yq7q6l9m2cJf2z7Y+rWz4f1m2+z3GZf9m2cJf2z7Y+rWz4f1m2+z3GZf9m2cJf2z7Y+rWz4f1m2+z3GZf9m2cJf2z7Y+rWz4f1m2+z3GZf9m2cJf2z7Y+rWz4f1m2+z3GZf9m2cJf2z7Y+rWz4f1m2+z3GZf9m2cJf2z7Y+rWz4f1m2+z3GZf9m2cJf2z7Y+rWz4f1m2+z3GZf9m2cJf2z7Y+rWz4f1m2+z3GZf9m2cJf2z7Y+rWz4f1m2+z3GZf9m0V7V3v9vV8AAAAAAAAAAAAAAAAAAAAAAJ8dC4wH3l0d8gAAAABJRU5ErkJggg==",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
